@@ -1,0 +1,43 @@
+{
+  "encoder": "jhu-clsp/mmBERT-base",
+  "head_layers": 2,
+  "max_len": 1024,
+  "head_max_len": 256,
+  "max_prefixes": 6,
+  "act_costs": {
+    "escalate": 0.5
+  },
+  "cost_wrong_act": 3.0,
+  "amp_dtype": "bf16",
+  "model_name": "THX-01",
+  "temperature": [
+    2.55,
+    3.05,
+    2.0
+  ],
+  "temperature_by_options": {
+    "noul:2": 2.0,
+    "choice:3-5": 2.55,
+    "choice:6-10": 2.3,
+    "score:3-5": 3.05,
+    "choice:11+": 2.55
+  },
+  "auto_head_budget": true,
+  "tournament_above": 24,
+  "training": {
+    "objective": "RLCD \u2014 strictly proper scoring reward (log + spherical + ranked probability score)",
+    "epochs": 2,
+    "steps": 5468,
+    "items": 157912,
+    "languages": "az, en, ru, tr, de, fr, es, ar, hi, zh, fa, ka, ja, ko, uk, kk, uz, it",
+    "held_out_for_evaluation": "SIB-200, AG News, DAIR Emotion, Banking77, SMS spam, hand-written routing set, 5% of synthetic schemas",
+    "post_training": {
+      "stage_2": "spatial-control (procedural camera/cursor/drone/robot/car tasks, no game data), 843 steps",
+      "stage_3": "LLM/agent-routing emphasis with replay, 770 steps",
+      "stage_4": "generic skills: bare-key options, exact identifier lookup, no-good-option honesty (procedural + transformed training data)",
+      "stage_5": "v7-v9 robustness (az/ru/en): ~600 new business taxonomies incl. hard confusable pairs, clean+messy messages (Wahoo, GPT-6-Luna, Claude Sonnet 5.5), programmatic translit / no-diacritics / typo corruptions, 15-category support-ticket taxonomy with boundary cases; weight soup 0.85 v9 + 0.15 v6",
+      "stage_6": "native number questions: value lookup among stated numbers + explicit not-stated option (15.5k Wahoo-verified az/ru/en items) with full replay; weight soup 0.85 number stage + 0.15 release3",
+      "stage_7": "v10: number lookup (native + range buckets), excerpt (part + word, start/end; document chunks), citation; 29k number and 14k excerpt questions verified (Wahoo 1.5, GPT-6-Luna, Claude Sonnet 5.5) + 11k new hard decision messages, full replay; continuation with distractor-aware range buckets; soup 0.85 v10 + 0.15 release4; v10c: currency equivalence ($ = US dollars; other currencies -> not stated)"
+    }
+  }
+}

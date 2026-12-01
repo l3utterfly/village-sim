@@ -1,0 +1,385 @@
+/* The panel frame and parchment come from `.panel` in App.css. */
+.inspector {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.875rem;
+}
+
+.inspector p {
+  margin: 0;
+}
+
+/* The top stays put; only the decisions scroll. */
+
+.inspector-top {
+  flex: none;
+  padding: 12px 14px 12px;
+  border-bottom: 2px solid var(--parchment-shade);
+}
+
+.inspector-log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 14px calc(14px + env(safe-area-inset-bottom));
+  -webkit-overflow-scrolling: touch;
+}
+
+.inspector-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.inspector-who {
+  flex: 1;
+  min-width: 0;
+}
+
+.inspector-who h2 {
+  margin: 0;
+  font-family: var(--title-font);
+  font-size: 1.375rem;
+  line-height: 1.15;
+}
+
+.inspector-who p {
+  color: var(--ink-soft);
+}
+
+.inspector-head .close {
+  width: 36px;
+  padding: 0;
+}
+
+/* What they are doing, on a little signboard. */
+.inspector-activity {
+  margin-top: 10px !important;
+  padding: 6px 10px;
+  border: 2px solid var(--parchment-shade);
+  border-radius: 8px 8px 0 0;
+  border-bottom: 0;
+  background: var(--parchment-deep);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inspector-where {
+  padding: 0 10px 6px;
+  border: 2px solid var(--parchment-shade);
+  border-radius: 0 0 8px 8px;
+  border-top: 0;
+  background: var(--parchment-deep);
+  color: var(--ink-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Stats */
+
+.belongings,
+.villager-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 14px;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.belongings {
+  margin-top: 10px !important;
+}
+
+.villager-stats {
+  margin-top: 4px !important;
+  color: var(--ink-soft);
+}
+
+.purse,
+.pockets {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: middle;
+}
+
+.villager-stats strong,
+.belongings strong {
+  color: var(--ink);
+}
+
+/* Needs */
+
+.needs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 14px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+}
+
+.need {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr) 2.9rem;
+  align-items: center;
+  gap: 6px;
+}
+
+.need-label {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.need-bar {
+  height: 10px;
+  border: 1px solid var(--wood);
+  border-radius: 3px;
+  background: #d6c08f;
+  box-shadow: inset 0 1px 2px rgba(59, 42, 28, 0.35);
+  overflow: hidden;
+}
+
+.need-bar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(#8fc24e, var(--leaf));
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.15);
+  transition: width 0.4s linear;
+}
+
+.need-word {
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* The band is given in words as well, so colour is not the only signal. */
+.need.band-1 .need-bar > span {
+  background: linear-gradient(#f6cc63, var(--thatch));
+}
+.need.band-2 .need-bar > span {
+  background: linear-gradient(#f0a15a, var(--ember));
+}
+.need.band-3 .need-bar > span {
+  background: linear-gradient(#d9664c, var(--brick));
+}
+.need.band-2 .need-word,
+.need.band-3 .need-word {
+  color: var(--brick);
+  font-weight: 700;
+}
+
+/* Headings in the log; `.panel-heading` in App.css draws the rule. */
+
+.inspector h3 {
+  margin: 14px 0 8px;
+}
+
+.inspector-none {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* Other people and news */
+
+.people,
+.news {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.people li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 2px;
+  border-bottom: 1px dashed var(--parchment-shade);
+  color: var(--ink-soft);
+}
+
+.people li:last-child {
+  border-bottom: 0;
+}
+
+.people strong {
+  color: var(--ink);
+}
+
+.people-score {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.people .warm .people-score {
+  color: var(--leaf-dark);
+}
+
+.people .cold .people-score {
+  color: var(--brick);
+}
+
+.news li {
+  margin-bottom: 6px;
+  padding: 8px 12px;
+  border: 2px solid var(--parchment-shade);
+  border-radius: 8px;
+  background: var(--parchment-deep);
+}
+
+.news li.doubted > p:first-child {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+
+.news-place {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.news-source {
+  margin-top: 2px !important;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+}
+
+.thoughts,
+.thought-options {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thought {
+  margin-bottom: 6px;
+  border: 2px solid var(--parchment-shade);
+  border-radius: 8px;
+  background: var(--parchment-deep);
+}
+
+.thought.open {
+  border-color: var(--wood-edge);
+  background: #f9efd3;
+}
+
+.thought-head {
+  display: grid;
+  grid-template-columns: 1rem auto minmax(0, 1fr) 2.5rem;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px 0 8px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.thought-chevron {
+  color: var(--wood-light);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  transition: transform 0.15s;
+}
+
+.thought.open .thought-chevron {
+  transform: rotate(90deg);
+}
+
+.thought-about {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.thought-picked {
+  color: var(--ink-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.thought-body {
+  padding: 0 12px 10px;
+}
+
+.thought-state {
+  color: var(--ink-soft);
+}
+
+.thought-question {
+  margin-top: 2px !important;
+  font-weight: 600;
+}
+
+.thought-options > li {
+  margin-top: 8px;
+  opacity: 0.7;
+}
+
+.thought-options > li.picked {
+  opacity: 1;
+}
+
+.option-row {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr 2.5rem;
+  align-items: center;
+  gap: 8px;
+}
+
+.option-key {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.picked .option-key {
+  font-weight: 700;
+}
+
+.option-bar {
+  height: 10px;
+  border: 1px solid var(--wood);
+  border-radius: 3px;
+  background: #d6c08f;
+  box-shadow: inset 0 1px 2px rgba(59, 42, 28, 0.35);
+  overflow: hidden;
+}
+
+.option-bar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(#8fc24e, var(--leaf));
+}
+
+.picked .option-bar > span {
+  background: linear-gradient(#f6cc63, var(--thatch));
+}
+
+.option-pct {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.option-text {
+  margin-top: 2px !important;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+}
+
+.thought-meta {
+  margin-top: 8px !important;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  font-style: italic;
+}

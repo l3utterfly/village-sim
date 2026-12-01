@@ -1,0 +1,109 @@
+# Matte ID, species, root X, crown top, width, root Y, optional landmark name.
+# visible.png stores the ID of the frontmost painted tree at each concept pixel.
+# Trees partly outside the painting have full, unclipped bounds.
+# North and northwest woodland
+12 oak 20 -54 106 87
+7 oak 102 -74 108 45
+8 oak 171 -58 114 48
+9 oak 269 -68 120 55
+11 oak 352 -63 128 70
+4 broad 424 -71 102 31
+6 broad 519 -65 96 35
+5 broad 588 -65 85 31
+10 oak 550 -33 82 69
+13 broad 483 -1 92 96
+17 oak 102 6 115 129
+16 oak 173 -8 110 122
+20 oak 196 1 105 136
+15 broad 304 32 62 110
+21 oak 398 25 103 143
+27 oak 118 44 128 174
+26 oak 282 52 112 170
+25 broad 28 66 90 167
+30 broad 68 103 91 208
+28 broad 341 117 84 193
+24 broad 580 99 58 166
+29 round 255 146 49 202
+32 apple 299 182 63 232
+34 broad 91 163 56 248
+35 oak 54 141 117 275
+36 broad 18 211 61 277
+43 broad 302 236 83 316
+40 cypress 382 237 38 304
+41 cypress 582 222 54 306
+# West of the market, around the camp trail
+44 broad 92 252 79 326
+46 broad 17 270 64 330
+50 broad 56 296 86 381
+49 broad 17 301 54 380
+51 apple 121 313 53 389
+47 apple 200 278 82 349
+52 broad 255 306 84 398
+53 broad 204 344 82 437
+56 oak 66 341 110 459
+57 broad 116 395 63 498
+60 broad 12 411 77 535
+59 broad 68 457 71 530
+65 broad 104 508 70 581
+67 broad 66 527 61 595
+63 broad 36 489 78 561
+58 apple 227 432 63 510
+61 broad 266 466 56 542
+68 cypress 193 530 41 598
+# North meadow, graveyard and upper river
+1 broad 663 -44 45 26
+2 broad 699 -51 60 26
+3 apple 745 -56 57 27
+19 cypress 669 68 39 135
+14 cypress 714 47 32 101
+23 broad 716 88 74 161
+22 cypress 1090 87 48 156
+31 willow 1043 121 91 222
+33 broad 1190 159 74 246
+37 willow 1149 195 79 278
+18 apple 1232 103 34 134
+39 cypress 671 223 44 288
+38 cypress 772 206 48 282
+42 cypress 823 244 37 308
+45 oak 980 219 104 327
+48 cypress 1233 287 38 352
+54 oak 1224 330 107 447
+55 round 1132 414 39 450
+66 round 1254 530 46 583
+# The three market trees, behind the stall, beside the tavern and at the bench
+62 round 683 502 55 555
+64 cypress 837 513 34 573
+72 oak 442 628 82 726 Old oak
+# West meadow, pond and southern edge
+71 cypress 17 645 42 721
+69 cypress 228 631 41 697
+70 apple 146 643 77 716
+73 broad 199 672 93 771
+74 oak 87 654 116 795
+76 broad 27 715 87 825
+75 broad 154 738 76 811
+86 cypress 27 1114 45 1177
+89 apple 89 1139 93 1210
+91 cypress 328 1163 47 1231
+93 broad 34 1161 97 1268
+# Lower river and southeast woodland
+77 cypress 1033 813 49 884
+78 broad 1060 829 76 909
+80 broad 1017 871 98 968
+82 broad 962 918 84 1010
+83 broad 1000 962 68 1041
+79 cypress 1237 878 37 955
+81 cypress 1182 927 48 1006
+84 apple 1158 1003 82 1072
+85 apple 963 1025 90 1108
+88 apple 949 1111 92 1191
+87 broad 1207 1110 82 1190
+90 apple 1152 1160 71 1221
+92 oak 1227 1153 104 1260
+95 broad 1182 1207 76 1293
+94 round 1110 1213 77 1286
+96 broad 1087 1227 68 1300
+# Saplings partially visible above the northern mountain passes
+97 young 1019 -24 26 18
+98 young 1149 -25 32 30
+99 young 1240 -19 26 24

@@ -1,0 +1,5 @@
+THX-01
+Copyright 2026 HAL-X AI
+
+This product includes the mmBERT encoder (jhu-clsp/mmBERT-base). Post-training data, post-trained weights, the batched
+runtime, tournament decoding, the REST server, the Doom demo and all benchmarks are by HAL-X AI.

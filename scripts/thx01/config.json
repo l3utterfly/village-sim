@@ -1,0 +1,16 @@
+{
+  "model_type": "thx01",
+  "architectures": [
+    "THXDecisionModel"
+  ],
+  "library": "thx01",
+  "encoder": "jhu-clsp/mmBERT-base",
+  "head_layers": 2,
+  "max_len": 1024,
+  "answer_types": [
+    "choice",
+    "noul",
+    "score"
+  ],
+  "decision_config": "rl_agent_config.json"
+}

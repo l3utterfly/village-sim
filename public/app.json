@@ -1,0 +1,7 @@
+{
+  "title": "Village Sim",
+  "iconUri": "icon.png",
+  "backgroundImgUri": "thumbnail.jpg",
+  "tagline": "A tiny village where everyone makes up their own mind.",
+  "description": "Watch a small village run itself. Every villager decides what to do next with Layla's on-device decision model: eat, work, shop, steal, gossip. No LLM text generation is involved.\r\n\r\nPlay god from above:\r\n- Drop things into the village, such as a wolf, bread or a purse of coins, and watch each villager react in their own way.\r\n- Whisper any rumour into a villager's ear and follow it as it spreads, gets believed, doubted or embellished.\r\n- Tap a villager to see the exact questions they were asked and how sure they were of each answer."
+}

@@ -1,0 +1,428 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* A timber beam across the top. */
+.app-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
+  border-bottom: 3px solid var(--wood-darkest);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 180px, rgba(0, 0, 0, 0.12) 180px 182px),
+    linear-gradient(#6e4627, #4f321d);
+  box-shadow: inset 0 1px 0 rgba(255, 220, 160, 0.25);
+  color: var(--cream);
+}
+
+.app-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-bar h1 {
+  margin: 0;
+  font-family: var(--title-font);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-shadow: 0 2px 0 var(--wood-darkest);
+}
+
+.app-title {
+  flex: none;
+}
+
+@media (max-width: 420px) {
+  .app-title .sprite-icon {
+    display: none;
+  }
+}
+
+.model {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 0 10px;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  border-radius: 13px;
+  background: rgba(36, 22, 12, 0.45);
+  color: #e4cfa6;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.model::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b39c78;
+}
+
+.model-ready::before {
+  background: #9fd65a;
+  box-shadow: 0 0 6px #9fd65a;
+}
+
+.model-missing {
+  color: #ffc6b0;
+}
+
+.model-missing::before {
+  background: #ff8a6a;
+}
+
+.app-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+@media (min-width: 900px) {
+  .app-main {
+    flex-direction: row;
+  }
+}
+
+/*
+ * Holds the panel and the tab that hides it. Hidden, it takes no room and only
+ * the tab is left, hanging over the edge of the map.
+ */
+.side {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+}
+
+.side-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.side-panel[hidden] {
+  display: none;
+}
+
+.side-panel > .panel {
+  flex: 1;
+  min-height: 0;
+}
+
+@media (min-width: 900px) {
+  .side {
+    flex-direction: row;
+  }
+}
+
+/* A wooden tab on the panel's edge, facing the map: along the top on a phone, down the side on a wide screen. */
+.panel-toggle {
+  position: absolute;
+  z-index: 2;
+  top: -26px;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 26px;
+  padding: 0;
+  border: 2px solid var(--wood-darkest);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(var(--wood-light), var(--wood));
+  color: var(--cream);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 160, 0.35),
+    0 -2px 4px rgba(0, 0, 0, 0.3);
+  transform: translateX(-50%);
+}
+
+.panel-toggle:hover {
+  background: linear-gradient(#93633a, var(--wood-light));
+}
+
+/* The chevron points the way the panel will go. */
+.panel-toggle svg {
+  transform: rotate(90deg);
+  transition: transform 0.15s;
+}
+
+.collapsed .panel-toggle svg {
+  transform: rotate(-90deg);
+}
+
+.collapsed {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (min-width: 900px) {
+  .panel-toggle {
+    top: 12px;
+    left: -26px;
+    width: 26px;
+    height: 64px;
+    border: 2px solid var(--wood-darkest);
+    border-right: 0;
+    border-radius: 10px 0 0 10px;
+    box-shadow:
+      inset 1px 0 0 rgba(255, 220, 160, 0.35),
+      -2px 0 4px rgba(0, 0, 0, 0.3);
+    transform: none;
+  }
+
+  .panel-toggle svg {
+    transform: none;
+  }
+
+  .collapsed .panel-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  .collapsed {
+    padding-bottom: 0;
+  }
+}
+
+/* The side panel: a sheet of parchment in a timber frame. Shared with the inspector. */
+.panel {
+  flex: none;
+  max-height: 52dvh;
+  border-top: 5px solid var(--wood);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.45), transparent 60%),
+    var(--parchment);
+  box-shadow:
+    inset 0 2px 0 var(--wood-edge),
+    inset 0 6px 8px -4px rgba(59, 42, 28, 0.25);
+  color: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .panel {
+    width: 360px;
+    max-height: none;
+    border-top: 0;
+    border-left: 5px solid var(--wood);
+    box-shadow:
+      inset 2px 0 0 var(--wood-edge),
+      inset 6px 0 8px -4px rgba(59, 42, 28, 0.25);
+  }
+}
+
+/* A heading with a rule running off to its right. */
+.panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 8px;
+  color: var(--ink-soft);
+  font-family: var(--title-font);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.panel-heading::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--parchment-shade);
+}
+
+.info-bar {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px 0;
+  font-size: 0.9375rem;
+}
+
+.info-top {
+  flex: none;
+}
+
+.info-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0 -14px;
+  padding: 0 14px calc(14px + env(safe-area-inset-bottom));
+  -webkit-overflow-scrolling: touch;
+}
+
+/* What was tapped, on a card. */
+.info-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 2px solid var(--parchment-shade);
+  border-radius: 8px;
+  background: var(--parchment-deep);
+}
+
+.info-tile.empty {
+  border-style: dashed;
+  background: transparent;
+}
+
+.info-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.info-icon {
+  flex: none;
+  font-family: var(--emoji-font);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.info-title {
+  font-family: var(--title-font);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.info-note {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.info-detail {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+/* The villagers, one per row. */
+.villager-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.villager-list button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 4px 10px 4px 5px;
+  border: 2px solid var(--parchment-shade);
+  border-radius: 26px 8px 8px 26px;
+  background: var(--parchment-deep);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  box-shadow: 0 2px 0 rgba(160, 120, 60, 0.25);
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.villager-list button:hover {
+  border-color: var(--wood-edge);
+  background: #f3e3bc;
+}
+
+.villager-list button:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.villager-list .who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.villager-list strong {
+  font-family: var(--title-font);
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.villager-list .doing {
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.villager-list .grave-row button {
+  border-style: dashed;
+  background: transparent;
+  box-shadow: none;
+}
+
+.villager-list .grave-row .portrait {
+  border-color: #8b8577;
+  background: radial-gradient(circle at 50% 40%, #f1ede2, #cfc7b5);
+  filter: saturate(0.6);
+}
+
+.villager-list button.primary {
+  justify-content: center;
+  border-radius: 8px;
+  border-color: #8a5a12;
+  background: linear-gradient(#f4c45a, var(--thatch));
+}
+
+/* How busy the decision model is, on a little ledger. */
+.model-stats dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 0;
+}
+
+.model-stats dl > div {
+  padding: 6px 8px;
+  border: 1px solid var(--parchment-shade);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.model-stats dt {
+  color: var(--ink-soft);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.model-stats dd {
+  margin: 0;
+  font-family: var(--title-font);
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.model-stats p {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+}
