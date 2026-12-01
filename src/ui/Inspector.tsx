@@ -45,7 +45,6 @@ function NeedBars({ villager }: { villager: Villager }) {
   );
 }
 
-/** The numbers about a villager that stay on screen while their decisions scroll. */
 function Stats({ villager }: { villager: Villager }) {
   const seen = Object.keys(villager.memory).length;
   const average =
@@ -235,10 +234,6 @@ type Props = {
   onClose: () => void;
 };
 
-/**
- * Everything about one villager. Who they are and their stats stay at the top;
- * their decisions scroll underneath, with the newest one open.
- */
 export default function Inspector({ villager, following, onFollow, onClose }: Props) {
   // Older decisions the user has opened. The newest is open unless they closed it.
   const [opened, setOpened] = useState<ReadonlySet<number>>(new Set());

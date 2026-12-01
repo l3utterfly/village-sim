@@ -202,6 +202,8 @@
 .panel {
   flex: none;
   max-height: 52dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   border-top: 5px solid var(--wood);
   background:
     radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.45), transparent 60%),
@@ -247,23 +249,8 @@
 }
 
 .info-bar {
-  display: flex;
-  flex-direction: column;
-  padding: 12px 14px 0;
+  padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
   font-size: 0.9375rem;
-}
-
-.info-top {
-  flex: none;
-}
-
-.info-scroll {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  margin: 0 -14px;
-  padding: 0 14px calc(14px + env(safe-area-inset-bottom));
-  -webkit-overflow-scrolling: touch;
 }
 
 /* What was tapped, on a card. */

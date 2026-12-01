@@ -167,15 +167,13 @@ export default function App() {
   /** Whether the side panel is hidden, leaving the whole window to the map. */
   const [collapsed, setCollapsed] = useState(readCollapsed);
 
-  const toggleCollapsed = () => {
-    const next = !collapsed;
-    setCollapsed(next);
+  useEffect(() => {
     try {
-      localStorage.setItem(PANEL_KEY, next ? "1" : "0");
+      localStorage.setItem(PANEL_KEY, collapsed ? "1" : "0");
     } catch {
       // Not remembered, then.
     }
-  };
+  }, [collapsed]);
 
   // Re-render whenever a villager's activity or thoughts change.
   useSyncExternalStore(sim.subscribe, sim.getVersion);
@@ -267,10 +265,11 @@ export default function App() {
 
   const stopFollowing = useCallback(() => setFollowing(false), []);
 
-  const selectVillager = (id: string) => {
+  const selectVillager = useCallback((id: string) => {
     setSelection({ kind: "villager", id });
     setFollowing(true);
-  };
+    setCollapsed(false);
+  }, []);
 
   const onTap = useCallback((tap: Tap) => {
     setAdding(false);
@@ -289,13 +288,12 @@ export default function App() {
       setSelection({ kind: "grave", id: tap.actorId });
       setFollowing(false);
     } else if (tap.actorId) {
-      setSelection({ kind: "villager", id: tap.actorId });
-      setFollowing(true);
+      selectVillager(tap.actorId);
     } else {
       setSelection(tap.tile ? { kind: "tile", tile: tap.tile, feature: tap.feature } : null);
       setFollowing(false);
     }
-  }, [placing]);
+  }, [placing, selectVillager]);
 
   const info: Info | null = selectedGrave
     ? epitaph(selectedGrave)
@@ -401,7 +399,7 @@ export default function App() {
             aria-expanded={!collapsed}
             aria-label={collapsed ? "Show the panel" : "Hide the panel"}
             title={collapsed ? "Show the panel" : "Hide the panel"}
-            onClick={toggleCollapsed}
+            onClick={() => setCollapsed(!collapsed)}
           >
             <svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true">
               <path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -410,6 +408,7 @@ export default function App() {
           <div id="side-panel" className="side-panel" hidden={collapsed}>
             {selectedVillager ? (
               <Inspector
+                key={selectedVillager.id}
                 villager={selectedVillager}
                 following={following}
                 onFollow={setFollowing}
@@ -420,7 +419,7 @@ export default function App() {
               />
             ) : (
               <footer className="info-bar panel">
-                <div className="info-top">
+                <div>
                   <div className={info ? "info-tile" : "info-tile empty"}>
                     {info ? (
                       <>
@@ -442,7 +441,7 @@ export default function App() {
                     </p>
                   )}
                 </div>
-                <div className="info-scroll">
+                <div>
                   <h2 className="panel-heading">Villagers</h2>
                   <ul className="villager-list">
                     {sim.villagers.map((villager) => (

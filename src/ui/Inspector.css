@@ -1,7 +1,5 @@
 /* The panel frame and parchment come from `.panel` in App.css. */
 .inspector {
-  display: flex;
-  flex-direction: column;
   font-size: 0.875rem;
 }
 
@@ -9,20 +7,13 @@
   margin: 0;
 }
 
-/* The top stays put; only the decisions scroll. */
-
 .inspector-top {
-  flex: none;
   padding: 12px 14px 12px;
   border-bottom: 2px solid var(--parchment-shade);
 }
 
 .inspector-log {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
   padding: 0 14px calc(14px + env(safe-area-inset-bottom));
-  -webkit-overflow-scrolling: touch;
 }
 
 .inspector-head {
