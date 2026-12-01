@@ -6,7 +6,7 @@ Layla's on-device decision model, THX-01, chooses how each villager responds to 
 
 ## Trailer
 
-<video src="./trailer/out/village-sim-trailer.mp4" controls playsinline preload="metadata" width="100%" aria-label="Village Sim gameplay trailer"></video>
+https://github.com/user-attachments/assets/d6fe75f2-ca0f-4375-967e-eb2398101ac3
 
 Recorded from the running simulation with THX-01. The trailer is 92 seconds long and has no sound.
 
